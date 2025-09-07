@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+  <div class="circle"></div>
+  <div class="menu">
+    <span id="menu-text">Find new addres</span>
+    <div id="progress-container" style="margin-top:20px; width:60%; height:20px; background:#222; border-radius:10px; display:none;">
+      <div id="progress-bar" style="width:0%; height:100%; background:white; border-radius:10px;"></div>
+    </div>
+    <div id="percent-text" style="margin-top:10px; font-weight:bold; font-size:24px; display:none;">0%</div>
+    <button id="start-btn" class="start-btn">Find</button>
+    <button id="switch-btn" class="start-btn" style="display:none; margin-top:20px;">Switch</button>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('start-btn');
+    const switchBtn = document.getElementById('switch-btn');
+    const menuText = document.getElementById('menu-text');
+    const menu = document.querySelector('.menu');
+    const circle = document.querySelector('.circle');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const percentText = document.getElementById('percent-text');
+
+    startBtn.addEventListener('click', () => {
+      // Меняем текст
+      menuText.textContent = 'Processing';
+      // Прячем кнопку Start
+      startBtn.style.display = 'none';
+      // Увеличиваем меню и круг
+      menu.style.transform = 'scale(1.5)';
+      circle.style.transform = 'translate(-50%, -50%) scale(1.5)';
+      
+      // Показываем прогресс
+      progressContainer.style.display = 'block';
+      percentText.style.display = 'block';
+
+      let percent = 0;
+      const interval = setInterval(() => {
+        percent++;
+        progressBar.style.width = percent + '%';
+        percentText.textContent = percent + '%';
+        if (percent >= 100) {
+          clearInterval(interval);
+          progressContainer.style.display = 'none';
+          percentText.style.display = 'none';
+          menuText.textContent = 'Completed\nFinded';
+          // Показываем кнопку Switch
+          switchBtn.style.display = 'block';
+        }
+      }, 100); // 100ms = 1% за 0.1 секунды => 100% за 10 секунд
+    });
+  </script>  
+  <script src="jstyle.js"></script>
+</body>
+</html>
